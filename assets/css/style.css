@@ -65,7 +65,7 @@ body {
   pointer-events: none;
 }
 
-/* TOPBAR & 1:1 LOGO */
+/* TOPBAR & LOGO */
 .topbar {
   position: relative;
   z-index: 3;
@@ -104,14 +104,6 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.brand-emblem {
-  width: 100%;
-  height: 100%;
-  place-items: center;
-  background: var(--obsidian);
-  color: var(--lime-accent);
 }
 
 .brand-text-group {
@@ -354,12 +346,14 @@ body {
 .carousel-track {
   display: flex;
   gap: 22px;
-  align-items: stretch;
+  align-items: flex-start;
 }
 
-/* SLIDE CARD WITH STRICT 1:1 THUMBNAIL RATIO */
+/* EVERY SLIDE CARD STRICT 1:1 SQUARE */
 .slide-card {
-  flex: 0 0 clamp(275px, 28vw, 330px);
+  flex: 0 0 clamp(300px, 30vw, 360px);
+  width: clamp(300px, 30vw, 360px);
+  aspect-ratio: 1 / 1;
   scroll-snap-align: start;
   border-radius: var(--radius-lg);
   background: var(--card-surface);
@@ -368,6 +362,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  overflow: hidden;
   box-shadow: 0 18px 40px rgba(13, 35, 68, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.7);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -389,10 +384,12 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 16px;
+  max-height: 54%;
+  border-radius: 14px;
   overflow: hidden;
   background: #0d1626;
   border: 1px solid rgba(17, 19, 21, 0.08);
+  flex-shrink: 0;
 }
 
 .card-thumb-frame img {
@@ -404,26 +401,15 @@ body {
   pointer-events: none;
 }
 
-.thumb-fallback {
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: linear-gradient(155deg, #0f1b2e 0%, #162a46 100%);
-  color: #e2f1ff;
-}
-
 .thumb-badge {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 8px;
+  left: 8px;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(17, 19, 21, 0.78);
+  background: rgba(17, 19, 21, 0.8);
   color: var(--lime-accent);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -431,20 +417,24 @@ body {
 }
 
 .card-body {
-  padding-top: 14px;
+  padding-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  flex: 1 1 auto;
   justify-content: space-between;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .card-meta {
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .theme-obsidian .card-meta {
@@ -453,18 +443,21 @@ body {
 
 .card-title {
   font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
-  font-size: 1.04rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card-footer-action {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 4px;
+  width: 100%;
+  margin-top: auto;
 }
 
 .btn-play {
@@ -473,12 +466,12 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 16px;
+  padding: 9px 14px;
   border-radius: var(--radius-pill);
   background: var(--lime-accent);
   color: var(--obsidian);
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -488,13 +481,6 @@ body {
 .btn-play:hover {
   background: var(--lime-hover);
   transform: translateY(-1px);
-}
-
-.btn-play.is-soon {
-  background: #e8edf3;
-  color: #657080;
-  cursor: default;
-  pointer-events: none;
 }
 
 .carousel-hint {
@@ -568,7 +554,6 @@ body {
   color: var(--obsidian);
 }
 
-/* 1:1 UNIFORM CARD GRID IN EDITORIAL SECTION */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 340px));

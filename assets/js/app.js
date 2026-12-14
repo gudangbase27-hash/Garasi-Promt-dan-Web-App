@@ -17,6 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let activeCategoryId = KATEGORI_MENU[0]?.id || "game";
 
+  function sanitizeBadge(rawBadge, fallbackCategoryName) {
+    const base = String(rawBadge || fallbackCategoryName || "");
+    return base
+      .replace(/\s*[•·|/-]?\s*1\s*:\s*1\s*/gi, " ")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
   function renderTabs() {
     categoryTabsEl.innerHTML = "";
 
@@ -58,11 +66,12 @@ document.addEventListener("DOMContentLoaded", () => {
       card.className = `slide-card ${item.theme === "obsidian" ? "theme-obsidian" : ""}`;
       card.dataset.index = index;
 
+      const cleanBadge = sanitizeBadge(item.badge, item.kategoriNama);
       const hasImage = Boolean(item.thumbnail);
       const thumbMarkup = hasImage
         ? `<img src="${item.thumbnail}" alt="${item.judul}" loading="lazy" />`
         : `<div class="thumb-fallback">
-             <span style="font-size:0.74rem;font-weight:700;letter-spacing:0.06em;color:#ddf85a;">${item.fallbackCode || "MODUL 1:1"}</span>
+             <span style="font-size:0.74rem;font-weight:700;letter-spacing:0.06em;color:#ddf85a;">${item.fallbackCode || "MODUL"}</span>
              <p style="font-size:0.84rem;line-height:1.45;color:#cbd8ea;">${item.fallbackNote || item.subjudul}</p>
            </div>`;
 
@@ -76,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       card.innerHTML = `
         <div class="card-thumb-frame">
-          <span class="thumb-badge">${item.badge || item.kategoriNama}</span>
+          <span class="thumb-badge">${cleanBadge}</span>
           ${thumbMarkup}
         </div>
         <div class="card-body">
@@ -134,7 +143,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   carouselViewportEl.addEventListener("scroll", updateCounter, { passive: true });
 
-  // Pointer drag-to-scroll (desktop mouse swipe)
   let isDown = false;
   let startX = 0;
   let scrollLeftStart = 0;
@@ -175,7 +183,6 @@ document.addEventListener("DOMContentLoaded", () => {
     true
   );
 
-  // Quick filter links from navbar / hero
   document.querySelectorAll("[data-nav-filter], [data-quick-cat]").forEach((el) => {
     el.addEventListener("click", () => {
       const targetCat = el.getAttribute("data-nav-filter") || el.getAttribute("data-quick-cat");
