@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Garasi Promt dan Web App — Studio Aplikasi &amp; Latihan Soal Interaktif</title>
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-option-05.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -17,12 +18,23 @@
 
       <nav class="topbar">
         <a href="#beranda" class="brand-mark">
-          <span class="brand-emblem" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M4 17L9.5 7L14.5 15L17.5 10.5L21 17H4Z" fill="currentColor"/>
-            </svg>
+          <span class="brand-logo-wrap">
+            <img
+              src="assets/img/logo-option-05.jpg"
+              alt="Logo Garasi Promt dan Web App Option 05"
+              class="brand-logo-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="brand-emblem" style="display:none;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M5 6H15V10H9V14H15V18H5V6ZM17 6H20V10H17V6ZM17 14H20V18H17V14Z" fill="currentColor"/>
+              </svg>
+            </span>
           </span>
-          <span>Garasi Promt &amp; Web App</span>
+          <span class="brand-text-group">
+            <strong>Garasi Promt &amp; Web App</strong>
+            <small>Option 05 • 1:1</small>
+          </span>
         </a>
 
         <div class="nav-links" id="navCategoryLinks">
@@ -78,9 +90,9 @@
 
     <!-- INFO STRIP -->
     <div class="strip-bar">
+      <span>• LOGO OPTION 05 (1:1)</span>
       <span>• THUMBNAIL PRESISI 1:1</span>
       <span>• NAVIGASI GESER SENTUH &amp; MOUSE</span>
-      <span>• ARSITEKTUR MODULAR SIAP EKSPANSI</span>
       <span>• AKSES LANGSUNG WEB APP</span>
     </div>
 
@@ -121,15 +133,23 @@
           </article>
 
           <article class="bento-card bento-obsidian">
-            <span>Format Repository</span>
-            <strong>GitHub Ready</strong>
+            <div class="footer-brand-badge">
+              <img src="assets/img/logo-option-05.jpg" alt="Logo Option 05" class="mini-logo-1x1" />
+              <div>
+                <span>Identitas Brand</span>
+                <strong>Option 05</strong>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <footer class="site-footer">
-      <div>&copy; <span id="yearNow"></span> Garasi Promt dan Web App</div>
+      <div class="footer-left">
+        <img src="assets/img/logo-option-05.jpg" alt="Logo Garasi Promt dan Web App" class="mini-logo-1x1" />
+        <span>&copy; <span id="yearNow"></span> Garasi Promt dan Web App</span>
+      </div>
       <div>Struktur Modular &bull; Siap Deploy GitHub Pages / Netlify</div>
     </footer>
   </div>
