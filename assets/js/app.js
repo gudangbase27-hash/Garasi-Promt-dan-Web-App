@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const thumbMarkup = hasImage
         ? `<img src="${item.thumbnail}" alt="${item.judul}" loading="lazy" />`
         : `<div class="thumb-fallback">
-             <span style="font-size:0.74rem;font-weight:700;letter-spacing:0.06em;color:#ddf85a;">${item.fallbackCode || "MODUL 4:5"}</span>
+             <span style="font-size:0.74rem;font-weight:700;letter-spacing:0.06em;color:#ddf85a;">${item.fallbackCode || "MODUL 1:1"}</span>
              <p style="font-size:0.84rem;line-height:1.45;color:#cbd8ea;">${item.fallbackNote || item.subjudul}</p>
            </div>`;
 
@@ -80,8 +80,10 @@ document.addEventListener("DOMContentLoaded", () => {
           ${thumbMarkup}
         </div>
         <div class="card-body">
-          <div class="card-meta">${item.subjudul}</div>
-          <h3 class="card-title">${item.judul}</h3>
+          <div>
+            <div class="card-meta">${item.subjudul}</div>
+            <h3 class="card-title">${item.judul}</h3>
+          </div>
           <div class="card-footer-action">
             ${actionMarkup}
           </div>
