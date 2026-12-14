@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garasi Promt dan Web App — Studio Aplikasi &amp; Latihan Soal Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HERO SECTION -->
+    <header class="hero-stage" id="beranda">
+      <div class="cloud-layer" aria-hidden="true"></div>
+
+      <nav class="topbar">
+        <a href="#beranda" class="brand-mark">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4 17L9.5 7L14.5 15L17.5 10.5L21 17H4Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>Garasi Promt &amp; Web App</span>
+        </a>
+
+        <div class="nav-links" id="navCategoryLinks">
+          <a href="#katalog" data-nav-filter="all">Semua Koleksi</a>
+          <a href="#katalog" data-nav-filter="game">Versi Game</a>
+          <a href="#katalog" data-nav-filter="pemahaman">Mode Pemahaman</a>
+          <a href="#arsitektur">Struktur Modul</a>
+        </div>
+
+        <a href="#katalog" class="btn-pill-lime">
+          <span>Jelajahi App</span>
+          <span class="circle-arrow">↗</span>
+        </a>
+      </nav>
+
+      <div class="hero-copy">
+        <span class="hero-kicker">Kurasi Web App &amp; Evaluasi Interaktif</span>
+        <h1>Belajar lebih terarah dengan Web App &amp; Latihan Soal</h1>
+        <p>
+          Kumpulan aplikasi latihan soal berbasis gim edukatif dan mode pemahaman mendalam yang dirancang ringan, responsif, serta siap digunakan langsung.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#katalog" class="btn-glass">Lihat Kategori</a>
+          <a href="#katalog" class="btn-pill-lime" data-quick-cat="game">
+            <span>Mulai Versi Game</span>
+            <span class="circle-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4:5 INTERACTIVE CAROUSEL SHOWCASE -->
+      <section class="carousel-wrapper" id="katalog" aria-label="Etalase Kartu Aplikasi 4:5">
+        <div class="category-bar">
+          <div class="category-pills" id="categoryTabs" role="tablist"></div>
+
+          <div class="carousel-controls">
+            <span class="slide-counter" id="slideCounter">01 / 02</span>
+            <button type="button" class="nav-circle" id="btnPrev" aria-label="Geser ke kiri">&#8592;</button>
+            <button type="button" class="nav-circle" id="btnNext" aria-label="Geser ke kanan">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport" id="carouselViewport">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+
+        <div class="carousel-hint">
+          <span>Geser kartu ke kanan atau ke kiri &bull; Rasio Kartu 4:5</span>
+        </div>
+      </section>
+    </header>
+
+    <!-- INFO STRIP -->
+    <div class="strip-bar">
+      <span>• RASIO KARTU 4:5 PRESISI</span>
+      <span>• NAVIGASI GESER SENTUH &amp; MOUSE</span>
+      <span>• ARSITEKTUR MODULAR SIAP EKSPANSI</span>
+      <span>• AKSES LANGSUNG WEB APP</span>
+    </div>
+
+    <!-- EDITORIAL OVERVIEW SECTION -->
+    <section class="editorial-section" id="arsitektur">
+      <div class="section-label">TENTANG PLATFORM</div>
+      <h2 class="editorial-headline">
+        Ruang kerja digital untuk membangun latihan <span class="badge-blue">●</span> lebih interaktif dan <span class="badge-lime">●</span> terukur
+      </h2>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-blue">
+          <div class="bento-top">
+            <span class="bento-tag">KATALOG AKTIF</span>
+            <span class="bento-icon-box">4:5</span>
+          </div>
+          <div class="bento-white-box">
+            <div class="bento-stat" id="statTotalKategori">2 Kategori</div>
+            <p>Terstruktur rapi untuk Latihan Soal Versi Game dan Mode Pemahaman, siap ditambah kapan saja.</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-gray">
+          <div class="bento-top">
+            <span class="bento-tag-dark">STANDAR ASESMEN</span>
+          </div>
+          <div class="bento-stat-dark">BSKAP 047</div>
+          <p class="bento-desc-dark">
+            Setiap paket soal mencakup komposisi PG Sederhana, PGK MCMA, dan PGK Kategori dengan pengatur waktu 90 menit.
+          </p>
+        </article>
+
+        <div class="bento-stack">
+          <article class="bento-card bento-lime">
+            <div class="bento-tag-dark">EKSPANSI MENU</div>
+            <div class="bento-stat-dark">Modular</div>
+            <p class="bento-desc-dark">Tambah kategori atau kartu baru cukup lewat satu file konfigurasi <code>assets/js/data.js</code>.</p>
+          </article>
+
+          <article class="bento-card bento-obsidian">
+            <span>Format Repository</span>
+            <strong>GitHub Ready</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>&copy; <span id="yearNow"></span> Garasi Promt dan Web App</div>
+      <div>Struktur Modular &bull; Siap Deploy GitHub Pages / Netlify</div>
+    </footer>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
