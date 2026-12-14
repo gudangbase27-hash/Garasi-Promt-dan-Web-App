@@ -125,14 +125,6 @@ body {
   font-weight: 700;
 }
 
-.brand-text-group small {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.82);
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -576,13 +568,17 @@ body {
   color: var(--obsidian);
 }
 
+/* 1:1 UNIFORM CARD GRID IN EDITORIAL SECTION */
 .bento-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
+  justify-content: center;
+  gap: 22px;
 }
 
 .bento-card {
+  width: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: var(--radius-lg);
   padding: 22px;
   display: flex;
@@ -593,7 +589,6 @@ body {
 .bento-blue {
   background: linear-gradient(160deg, #0d69bd 0%, #3aa3ed 100%);
   color: #ffffff;
-  min-height: 270px;
 }
 
 .bento-top {
@@ -606,15 +601,6 @@ body {
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-}
-
-.bento-icon-box {
-  background: #ffffff;
-  color: var(--obsidian);
-  font-weight: 800;
-  font-size: 0.75rem;
-  padding: 5px 10px;
-  border-radius: 10px;
 }
 
 .bento-white-box {
@@ -632,13 +618,12 @@ body {
 }
 
 .bento-white-box p {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--ink-muted);
 }
 
 .bento-gray {
   background: #f1f3f6;
-  min-height: 270px;
 }
 
 .bento-tag-dark {
@@ -656,55 +641,8 @@ body {
 }
 
 .bento-desc-dark {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--ink-muted);
-}
-
-.bento-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.bento-lime {
-  background: var(--lime-accent);
-  flex: 1;
-}
-
-.bento-obsidian {
-  background: var(--obsidian);
-  color: #ffffff;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 22px;
-}
-
-.footer-brand-badge {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.mini-logo-1x1 {
-  width: 36px;
-  height: 36px;
-  aspect-ratio: 1 / 1;
-  border-radius: 10px;
-  object-fit: cover;
-  background: var(--bg-page);
-  flex-shrink: 0;
-}
-
-.bento-obsidian span {
-  display: block;
-  font-size: 0.78rem;
-  color: #a4aebc;
-}
-
-.bento-obsidian strong {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 1.2rem;
 }
 
 .site-footer {
@@ -725,12 +663,22 @@ body {
   gap: 10px;
 }
 
+.mini-logo-1x1 {
+  width: 34px;
+  height: 34px;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--bg-page);
+  flex-shrink: 0;
+}
+
 @media (max-width: 920px) {
   .nav-links {
     display: none;
   }
   .bento-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(260px, 340px);
   }
   .hero-stage {
     padding: 20px 18px 34px;
