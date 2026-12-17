@@ -1,6 +1,6 @@
 # Garasi Promt dan Web App
 
-Landing page kurasi Web App dan Latihan Soal Interaktif dengan tata letak modern, ukuran kartu dan thumbnail **1:1**, serta dukungan geser kartu ke kanan dan kiri.
+Landing page kurasi Web App dan Latihan Soal Interaktif dengan nuansa gelap studio katalog bergaya Alanx, slide card 1:1 yang bisa digeser ke kanan dan kiri, serta struktur menu modular.
 
 ## Isi Folder `assets/img/`
 

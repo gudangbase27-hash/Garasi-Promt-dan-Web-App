@@ -11,127 +11,201 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <div class="page-shell">
-    <!-- HERO SECTION -->
-    <header class="hero-stage" id="beranda">
-      <div class="cloud-layer" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
 
-      <nav class="topbar">
-        <a href="#beranda" class="brand-mark">
-          <span class="brand-logo-wrap">
-            <img
-              src="assets/img/logo-option-05.jpg"
-              alt="Logo Garasi Promt dan Web App"
-              class="brand-logo-img"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-            />
-            <span class="brand-emblem" style="display:none;" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M5 6H15V10H9V14H15V18H5V6ZM17 6H20V10H17V6ZM17 14H20V18H17V14Z" fill="currentColor"/>
-              </svg>
-            </span>
-          </span>
-          <span class="brand-text-group">
-            <strong>Garasi Promt &amp; Web App</strong>
-          </span>
-        </a>
+  <!-- TOP NAVIGATION (ALANX STYLE) -->
+  <header class="topbar-wrap" id="beranda">
+    <div class="topbar-inner">
+      <a href="#beranda" class="brand-link">
+        <span class="brand-logo-box">
+          <img
+            src="assets/img/logo-option-05.jpg"
+            alt="Logo Garasi Promt dan Web App"
+            class="brand-logo-img"
+            onerror="this.style.display='none';"
+          />
+        </span>
+        <span class="brand-title">Garasi Promt &amp; Web App</span>
+      </a>
 
-        <div class="nav-links" id="navCategoryLinks">
-          <a href="#katalog" data-nav-filter="all">Semua Koleksi</a>
-          <a href="#katalog" data-nav-filter="game">Versi Game</a>
-          <a href="#katalog" data-nav-filter="pemahaman">Mode Pemahaman</a>
-          <a href="#arsitektur">Tentang Platform</a>
-        </div>
-
-        <a href="#katalog" class="btn-pill-lime">
-          <span>Jelajahi App</span>
-          <span class="circle-arrow">↗</span>
-        </a>
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="#katalog" data-nav-filter="all">Semua Menu</a>
+        <a href="#katalog" data-nav-filter="game">Versi Game</a>
+        <a href="#katalog" data-nav-filter="pemahaman">Mode Pemahaman</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
-      <div class="hero-copy">
-        <span class="hero-kicker">Kurasi Web App &amp; Evaluasi Interaktif</span>
-        <h1>Belajar lebih terarah dengan Web App &amp; Latihan Soal</h1>
-        <p>
-          Kumpulan aplikasi latihan soal berbasis gim edukatif dan mode pemahaman mendalam yang dirancang ringan, responsif, serta siap digunakan langsung.
+      <a href="#katalog" class="nav-cta-btn">Buka Katalog</a>
+    </div>
+  </header>
+
+  <main class="container-main">
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-left">
+        <div class="hero-pills">
+          <span class="pill-badge">Katalog Web App</span>
+          <span class="pill-badge">Latihan Soal Interaktif</span>
+          <span class="pill-badge">Siap Pakai</span>
+        </div>
+
+        <h1 class="hero-heading">
+          Latihan soal lebih seru dengan <span class="grad-text">Web App &amp; Mode Interaktif.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Kurasi aplikasi latihan soal berbasis gim edukatif dan mode pemahaman mendalam yang bisa langsung dimainkan dan dipelajari secara terstruktur.
         </p>
 
-        <div class="hero-cta-row">
-          <a href="#katalog" class="btn-glass">Lihat Kategori</a>
-          <a href="#katalog" class="btn-pill-lime" data-quick-cat="game">
-            <span>Mulai Versi Game</span>
-            <span class="circle-arrow">↗</span>
+        <div class="hero-actions">
+          <a href="#katalog" class="btn-primary-cyan" data-nav-filter="all">
+            <span>Jelajahi Katalog</span>
+            <span aria-hidden="true">→</span>
           </a>
+          <a href="#katalog" class="btn-secondary-ghost" data-quick-cat="game">
+            <span>Versi Game</span>
+          </a>
+          <a href="#katalog" class="btn-secondary-ghost" data-quick-cat="pemahaman">
+            <span>Mode Pemahaman</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <strong id="statTotalKategori">2</strong>
+            <span>Kategori Aktif</span>
+          </div>
+          <div class="metric-box">
+            <strong id="statTotalCard">4</strong>
+            <span>Web App Tersedia</span>
+          </div>
+          <div class="metric-box">
+            <strong>1:1</strong>
+            <span>Rasio Slide Card</span>
+          </div>
         </div>
       </div>
 
-      <!-- 1:1 THUMBNAIL INTERACTIVE CAROUSEL SHOWCASE -->
-      <section class="carousel-wrapper" id="katalog" aria-label="Etalase Kartu Aplikasi">
-        <div class="category-bar">
-          <div class="category-pills" id="categoryTabs" role="tablist"></div>
+      <!-- RIGHT STAGE PREVIEW (ALANX STAGE CARD STYLE) -->
+      <div class="hero-stage-card">
+        <div class="stage-topbar">
+          <span class="stage-tag">GARASI // STAGE 1:1</span>
+          <span class="stage-status">● SIAP JALAN</span>
+        </div>
 
-          <div class="carousel-controls">
-            <span class="slide-counter" id="slideCounter">01 / 02</span>
-            <button type="button" class="nav-circle" id="btnPrev" aria-label="Geser ke kiri">&#8592;</button>
-            <button type="button" class="nav-circle" id="btnNext" aria-label="Geser ke kanan">&#8594;</button>
+        <div class="stage-preview-grid">
+          <div class="stage-mini-card">
+            <img src="assets/img/tka-blox-bin.png" alt="TKA Blox Arena Bahasa Indonesia" />
+            <div class="stage-mini-meta">
+              <span>VERSI GAME</span>
+              <strong>TKA Blox Arena BIN</strong>
+            </div>
+          </div>
+          <div class="stage-mini-card">
+            <img src="assets/img/pemahaman-numerasi-quest.png" alt="LiterasiQuest TKA Bahasa Matematika" />
+            <div class="stage-mini-meta">
+              <span>MODE PEMAHAMAN</span>
+              <strong>LiterasiQuest MTK</strong>
+            </div>
           </div>
         </div>
 
-        <div class="carousel-viewport" id="carouselViewport">
-          <div class="carousel-track" id="carouselTrack"></div>
+        <div class="stage-chips">
+          <span>30 Soal TKA</span>
+          <span>BSKAP 047/H/AN/2025</span>
+          <span>Akses Instan</span>
+          <span>Geser Kanan &amp; Kiri</span>
         </div>
+      </div>
+    </section>
 
-        <div class="carousel-hint">
-          <span>Geser kartu ke kanan atau ke kiri</span>
-        </div>
-      </section>
-    </header>
-
-    <!-- INFO STRIP -->
-    <div class="strip-bar">
-      <span>• NAVIGASI GESER SENTUH &amp; MOUSE</span>
-      <span>• SIAP DIKEMBANGKAN BERTAHAP</span>
-      <span>• AKSES LANGSUNG WEB APP</span>
-    </div>
-
-    <!-- EDITORIAL OVERVIEW SECTION -->
-    <section class="editorial-section" id="arsitektur">
-      <div class="section-label">TENTANG PLATFORM</div>
-      <h2 class="editorial-headline">
-        Ruang kerja digital untuk membangun latihan <span class="badge-blue">●</span> lebih interaktif dan <span class="badge-lime">●</span> terukur
-      </h2>
-
-      <div class="bento-grid">
-        <article class="bento-card bento-blue">
-          <div class="bento-top">
-            <span class="bento-tag">KATALOG AKTIF</span>
-          </div>
-          <div class="bento-white-box">
-            <div class="bento-stat" id="statTotalKategori">2 Kategori</div>
-            <p>Terstruktur rapi untuk Latihan Soal Versi Game dan Mode Pemahaman, siap ditambah kapan saja.</p>
-          </div>
-        </article>
-
-        <article class="bento-card bento-gray">
-          <div class="bento-top">
-            <span class="bento-tag-dark">STANDAR ASESMEN</span>
-          </div>
-          <div class="bento-stat-dark">BSKAP 047</div>
-          <p class="bento-desc-dark">
-            Setiap paket soal mencakup komposisi PG Sederhana, PGK MCMA, dan PGK Kategori dengan pengatur waktu 90 menit.
+    <!-- KATALOG & SLIDE CARD 1:1 (GESER KANAN / KIRI) -->
+    <section class="catalog-section" id="katalog">
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow-tag">KATALOG GARASI</span>
+          <h2 class="section-title">Pilih kategori &amp; geser kartu 1:1.</h2>
+          <p class="section-desc">
+            Geser kartu ke kanan atau ke kiri maupun gunakan tombol panah. Klik tombol <strong>PLAY</strong> untuk membuka aplikasi secara langsung.
           </p>
+        </div>
+
+        <div class="carousel-controls">
+          <span class="slide-counter" id="slideCounter">01 / 02</span>
+          <button type="button" class="nav-arrow-btn" id="btnPrev" aria-label="Geser ke kiri">&#8592;</button>
+          <button type="button" class="nav-arrow-btn" id="btnNext" aria-label="Geser ke kanan">&#8594;</button>
+        </div>
+      </div>
+
+      <!-- CATEGORY TABS -->
+      <div class="category-tabs-bar" id="categoryTabs" role="tablist" aria-label="Kategori Latihan Soal"></div>
+
+      <!-- 1:1 SLIDE CARD CAROUSEL -->
+      <div class="carousel-viewport" id="carouselViewport">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+
+      <div class="swipe-tip">
+        <span>↔ Geser kartu ke kanan atau ke kiri &bull; Kartu &amp; Thumbnail 1:1</span>
+      </div>
+    </section>
+
+    <!-- CARA KERJA (ALANX 3-STEP STYLE) -->
+    <section class="steps-section" id="cara-kerja">
+      <span class="eyebrow-tag">CARA KERJA</span>
+      <h2 class="section-title">Tiga langkah cepat mulai latihan.</h2>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h3>Pilih Kategori Menu</h3>
+          <p>Beralih antara tab <strong>Latihan Soal Versi Game</strong> atau <strong>Latihan Soal Versi Mode Pemahaman</strong> sesuai gaya belajar.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h3>Geser Slide Card 1:1</h3>
+          <p>Geser kartu ke kanan atau ke kiri untuk melihat pratinjau aplikasi dan detail paket soal sebelum memulai.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h3>Klik PLAY &amp; Kerjakan</h3>
+          <p>Buka langsung web app latihan soal di tab baru dan kerjakan simulasi maupun latihan pemahaman secara interaktif.</p>
         </article>
       </div>
     </section>
 
-    <footer class="site-footer">
-      <div class="footer-left">
-        <img src="assets/img/logo-option-05.jpg" alt="Logo Garasi Promt dan Web App" class="mini-logo-1x1" />
-        <span>&copy; <span id="yearNow"></span> Garasi Promt dan Web App</span>
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faq">
+      <span class="eyebrow-tag">FAQ</span>
+      <h2 class="section-title">Pertanyaan yang sering ditanyakan.</h2>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Apakah fitur dan menu baru bisa ditambahkan nanti?</summary>
+          <p>Ya. Struktur kategori dan kartu sudah dipisahkan di <code>assets/js/data.js</code> sehingga menu atau aplikasi baru dapat ditambahkan tanpa mengubah logika utama.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bagaimana cara menggeser kartu pada halaman katalog?</summary>
+          <p>Anda bisa menggeser kartu ke kanan atau ke kiri dengan sentuhan layar, seret mouse (*drag*), tombol panah kiri/kanan, atau mengganti tab kategori di atasnya.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apakah tombol PLAY membuka aplikasi ke halaman tujuan?</summary>
+          <p>Ya. Setiap kartu memiliki tombol <strong>PLAY</strong> yang terhubung langsung ke tautan web app masing-masing.</p>
+        </details>
       </div>
-      <div>Siap Deploy GitHub Pages / Netlify</div>
-    </footer>
-  </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/logo-option-05.jpg" alt="Logo Garasi Promt dan Web App" class="footer-logo" />
+        <span>Garasi Promt dan Web App &bull; &copy; <span id="yearNow"></span></span>
+      </div>
+      <div class="footer-note">Terstruktur untuk GitHub &amp; Netlify</div>
+    </div>
+  </footer>
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>

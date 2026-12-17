@@ -15,8 +15,7 @@ const KATEGORI_MENU = [
         badge: "Versi Game",
         thumbnail: "assets/img/tka-blox-bin.png",
         tombolLabel: "PLAY",
-        url: "https://tka-arena-bin.netlify.app/",
-        theme: "light"
+        url: "https://tka-arena-bin.netlify.app/"
       },
       {
         id: "tka-blox-math",
@@ -25,8 +24,7 @@ const KATEGORI_MENU = [
         badge: "Versi Game",
         thumbnail: "assets/img/tka-blox-math.png",
         tombolLabel: "PLAY",
-        url: "https://tka-arena-math.netlify.app",
-        theme: "obsidian"
+        url: "https://tka-arena-math.netlify.app"
       }
     ]
   },
@@ -42,8 +40,7 @@ const KATEGORI_MENU = [
         badge: "Mode Pemahaman",
         thumbnail: "assets/img/pemahaman-numerasi-quest.png",
         tombolLabel: "PLAY",
-        url: "https://numerasi-quest.netlify.app/",
-        theme: "light"
+        url: "https://numerasi-quest.netlify.app/"
       },
       {
         id: "literasi-quest-tka-bahasa-indonesia",
@@ -52,8 +49,7 @@ const KATEGORI_MENU = [
         badge: "Mode Pemahaman",
         thumbnail: "assets/img/pemahaman-literasi-quest.png",
         tombolLabel: "PLAY",
-        url: "https://literasi-quest.netlify.app/",
-        theme: "obsidian"
+        url: "https://literasi-quest.netlify.app/"
       }
     ]
   }

@@ -7,12 +7,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnNext = document.getElementById("btnNext");
   const yearNowEl = document.getElementById("yearNow");
   const statTotalKategoriEl = document.getElementById("statTotalKategori");
+  const statTotalCardEl = document.getElementById("statTotalCard");
 
   if (yearNowEl) {
     yearNowEl.textContent = new Date().getFullYear();
   }
   if (statTotalKategoriEl) {
-    statTotalKategoriEl.textContent = `${KATEGORI_MENU.length} Kategori`;
+    statTotalKategoriEl.textContent = String(KATEGORI_MENU.length);
+  }
+  if (statTotalCardEl) {
+    const totalCards = KATEGORI_MENU.reduce((acc, k) => acc + (k.items?.length || 0), 0);
+    statTotalCardEl.textContent = String(totalCards);
   }
 
   let activeCategoryId = KATEGORI_MENU[0]?.id || "game";
@@ -63,25 +68,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     items.forEach((item, index) => {
       const card = document.createElement("article");
-      card.className = `slide-card ${item.theme === "obsidian" ? "theme-obsidian" : ""}`;
+      card.className = "slide-card";
       card.dataset.index = index;
 
       const cleanBadge = sanitizeBadge(item.badge, item.kategoriNama);
-      const hasImage = Boolean(item.thumbnail);
-      const thumbMarkup = hasImage
+      const thumbMarkup = item.thumbnail
         ? `<img src="${item.thumbnail}" alt="${item.judul}" loading="lazy" />`
-        : `<div class="thumb-fallback">
-             <span style="font-size:0.74rem;font-weight:700;letter-spacing:0.06em;color:#ddf85a;">${item.fallbackCode || "MODUL"}</span>
-             <p style="font-size:0.84rem;line-height:1.45;color:#cbd8ea;">${item.fallbackNote || item.subjudul}</p>
-           </div>`;
+        : "";
 
-      const hasUrl = Boolean(item.url);
-      const actionMarkup = hasUrl
+      const actionMarkup = item.url
         ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-play">
              <span>${item.tombolLabel || "PLAY"}</span>
              <span>&#9654;</span>
            </a>`
-        : `<span class="btn-play is-soon">${item.tombolLabel || "SEGERA HADIR"}</span>`;
+        : `<span class="btn-play">${item.tombolLabel || "PLAY"}</span>`;
 
       card.innerHTML = `
         <div class="card-thumb-frame">
@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function getStepWidth() {
     const firstCard = carouselTrackEl.querySelector(".slide-card");
     if (!firstCard) return 320;
-    return firstCard.offsetWidth + 22;
+    return firstCard.offsetWidth + 20;
   }
 
   function updateCounter() {
