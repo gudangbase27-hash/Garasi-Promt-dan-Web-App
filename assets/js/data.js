@@ -1,7 +1,20 @@
 /**
  * KONFIGURASI MODULAR GARASI PROMT DAN WEB APP
- * Tambahkan kategori atau item kartu baru di bawah ini tanpa mengubah kode utama.
+ * Kode akses default: "GARASI2026" (SHA-256 disimpan di ACCESS_CONFIG.codeHash).
+ * Ganti codeHash sesuai kode admin baru sebelum deploy.
  */
+const ACCESS_CONFIG = {
+  storageKey: "garasi_access_granted_v1",
+  codeHash: "7b7c6e0b71323407b8b560e3542a1579e3eb07cef514d4d090b7a26513f406d1",
+  adminPhone: "6285851530878",
+  waMessageTemplate: [
+    "Halo Admin Garasi Promt dan Web App, saya ingin request kode akses untuk membuka kunci katalog/web app.",
+    "- Kategori / Menu: Latihan Soal Versi Game / Mode Pemahaman",
+    "- Keperluan: Akses latihan soal",
+    "- Catatan: Terima kasih."
+  ].join("\n")
+};
+
 const KATEGORI_MENU = [
   {
     id: "game",
