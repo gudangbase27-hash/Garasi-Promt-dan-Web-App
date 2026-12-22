@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body>
+<body class="is-locked">
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- TOP NAVIGATION (ALANX STYLE) -->
@@ -36,12 +36,71 @@
         <a href="#faq">FAQ</a>
       </nav>
 
-      <a href="#katalog" class="nav-cta-btn">Buka Katalog</a>
+      <div class="topbar-actions">
+        <button type="button" class="lock-access-btn" id="btnOpenUnlockTop" aria-label="Buka Kunci Akses">
+          <span class="lock-icon" id="topLockIcon" aria-hidden="true">🔒</span>
+          <span id="topLockLabel">BUKA KUNCI AKSES</span>
+        </button>
+        <a href="#katalog" class="nav-cta-btn">Buka Katalog</a>
+      </div>
     </div>
   </header>
 
-  <main class="container-main">
-    <!-- HERO SECTION -->
+  <!-- LOCK GATE: BLOKIR TOTAL HALAMAN & PLAY SEBELUM KODE VALID -->
+  <section class="access-gate" id="accessGate" aria-live="polite">
+    <div class="gate-card">
+      <div class="gate-top-row">
+        <span class="gate-badge">🔒 AKSES TERKUNCI</span>
+        <button type="button" class="gate-request-btn" id="btnOpenRequestModalGate">
+          Request Kode WA
+        </button>
+      </div>
+
+      <div class="gate-brand">
+        <img src="assets/img/logo-option-05.jpg" alt="Logo Garasi Promt dan Web App" class="gate-logo" />
+        <div>
+          <h1>Garasi Promt &amp; Web App</h1>
+          <p>Halaman katalog dan tombol <strong>PLAY</strong> dikunci sampai kode dari admin dimasukkan.</p>
+        </div>
+      </div>
+
+      <form class="gate-form" id="gateForm" autocomplete="off">
+        <label for="gateCodeInput" class="gate-label">Masukkan Kode Akses Admin</label>
+        <div class="gate-input-row">
+          <input
+            type="password"
+            id="gateCodeInput"
+            class="gate-input"
+            placeholder="Contoh: GARASI2026"
+            required
+          />
+          <button type="submit" class="gate-submit-btn">Verifikasi</button>
+        </div>
+        <p class="gate-feedback" id="gateFeedback" role="alert"></p>
+      </form>
+
+      <div class="gate-wa-box">
+        <p class="gate-wa-text">Silahkan Hubungi Admin Untuk Request Kode</p>
+        <a
+          id="gateWaLink"
+          href="https://wa.me/6285851530878"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wa-cta-btn"
+        >
+          <span class="wa-svg-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.48-8.41ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.87 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+          </span>
+          <span>WhatsApp Admin (+62 858-5153-0878)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTEN UTAMA (TERBLOKIR / TERSEMBUNYI TOTAL SAAT TERKUNCI) -->
+  <main class="container-main" id="protectedContent" aria-hidden="true">
     <section class="hero-section">
       <div class="hero-left">
         <div class="hero-pills">
@@ -87,11 +146,10 @@
         </div>
       </div>
 
-      <!-- RIGHT STAGE PREVIEW (ALANX STAGE CARD STYLE) -->
       <div class="hero-stage-card">
         <div class="stage-topbar">
           <span class="stage-tag">GARASI // STAGE 1:1</span>
-          <span class="stage-status">● SIAP JALAN</span>
+          <span class="stage-status">● AKSES TERBUKA</span>
         </div>
 
         <div class="stage-preview-grid">
@@ -120,7 +178,6 @@
       </div>
     </section>
 
-    <!-- KATALOG & SLIDE CARD 1:1 (GESER KANAN / KIRI) -->
     <section class="catalog-section" id="katalog">
       <div class="section-header-row">
         <div>
@@ -132,16 +189,14 @@
         </div>
 
         <div class="carousel-controls">
-          <span class="slide-counter" id="slideCounter">01 / 02</span>
+          <span class="slide-counter" id="slideCounter">01 / 04</span>
           <button type="button" class="nav-arrow-btn" id="btnPrev" aria-label="Geser ke kiri">&#8592;</button>
           <button type="button" class="nav-arrow-btn" id="btnNext" aria-label="Geser ke kanan">&#8594;</button>
         </div>
       </div>
 
-      <!-- CATEGORY TABS -->
       <div class="category-tabs-bar" id="categoryTabs" role="tablist" aria-label="Kategori Latihan Soal"></div>
 
-      <!-- 1:1 SLIDE CARD CAROUSEL -->
       <div class="carousel-viewport" id="carouselViewport">
         <div class="carousel-track" id="carouselTrack"></div>
       </div>
@@ -151,7 +206,6 @@
       </div>
     </section>
 
-    <!-- CARA KERJA (ALANX 3-STEP STYLE) -->
     <section class="steps-section" id="cara-kerja">
       <span class="eyebrow-tag">CARA KERJA</span>
       <h2 class="section-title">Tiga langkah cepat mulai latihan.</h2>
@@ -175,7 +229,6 @@
       </div>
     </section>
 
-    <!-- FAQ SECTION -->
     <section class="faq-section" id="faq">
       <span class="eyebrow-tag">FAQ</span>
       <h2 class="section-title">Pertanyaan yang sering ditanyakan.</h2>
@@ -187,17 +240,60 @@
         </details>
         <details class="faq-item">
           <summary>Bagaimana cara menggeser kartu pada halaman katalog?</summary>
-          <p>Anda bisa menggeser kartu ke kanan atau ke kiri dengan sentuhan layar, seret mouse (*drag*), tombol panah kiri/kanan, atau mengganti tab kategori di atasnya.</p>
+          <p>Anda bisa menggeser kartu ke kanan atau ke kiri dengan sentuhan layar, seret mouse (<em>drag</em>), tombol panah kiri/kanan, atau mengganti tab kategori di atasnya.</p>
         </details>
         <details class="faq-item">
           <summary>Apakah tombol PLAY membuka aplikasi ke halaman tujuan?</summary>
-          <p>Ya. Setiap kartu memiliki tombol <strong>PLAY</strong> yang terhubung langsung ke tautan web app masing-masing.</p>
+          <p>Ya. Setiap kartu memiliki tombol <strong>PLAY</strong> yang terhubung langsung ke tautan web app masing-masing setelah akses terbuka.</p>
         </details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <!-- POP-UP MODAL: SILAHKAN HUBUNGI ADMIN UNTUK REQUEST KODE -->
+  <div class="modal-backdrop" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="unlockModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="btnCloseUnlockModal" aria-label="Tutup pop-up">&times;</button>
+
+      <div class="modal-header-badge">🔒 BUKA KUNCI AKSES</div>
+      <h2 id="unlockModalTitle" class="modal-title">Silahkan Hubungi Admin Untuk Request Kode</h2>
+      <p class="modal-desc">
+        Gunakan tombol WhatsApp di bawah untuk mengirim template pesan request kode ke admin, atau masukkan kode yang sudah diberikan.
+      </p>
+
+      <a
+        id="modalWaLink"
+        href="https://wa.me/6285851530878"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="wa-cta-btn modal-wa-btn"
+      >
+        <span class="wa-svg-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.48-8.41ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.87 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+        </span>
+        <span>Chat Admin WA: +62 858-5153-0878</span>
+      </a>
+
+      <form class="modal-code-form" id="modalCodeForm" autocomplete="off">
+        <label for="modalCodeInput" class="gate-label">Sudah punya kode dari admin?</label>
+        <div class="gate-input-row">
+          <input
+            type="password"
+            id="modalCodeInput"
+            class="gate-input"
+            placeholder="Masukkan kode akses"
+            required
+          />
+          <button type="submit" class="gate-submit-btn">Buka</button>
+        </div>
+        <p class="gate-feedback" id="modalFeedback" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="protectedFooter">
     <div class="footer-inner">
       <div class="footer-brand">
         <img src="assets/img/logo-option-05.jpg" alt="Logo Garasi Promt dan Web App" class="footer-logo" />
