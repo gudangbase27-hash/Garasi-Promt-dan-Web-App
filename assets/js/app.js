@@ -1,4 +1,26 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const bodyEl = document.body;
+  const protectedContentEl = document.getElementById("protectedContent");
+  const protectedFooterEl = document.getElementById("protectedFooter");
+
+  const btnOpenUnlockTop = document.getElementById("btnOpenUnlockTop");
+  const topLockIcon = document.getElementById("topLockIcon");
+  const topLockLabel = document.getElementById("topLockLabel");
+  const btnOpenRequestModalGate = document.getElementById("btnOpenRequestModalGate");
+
+  const unlockModal = document.getElementById("unlockModal");
+  const btnCloseUnlockModal = document.getElementById("btnCloseUnlockModal");
+  const modalWaLink = document.getElementById("modalWaLink");
+  const gateWaLink = document.getElementById("gateWaLink");
+
+  const gateForm = document.getElementById("gateForm");
+  const gateCodeInput = document.getElementById("gateCodeInput");
+  const gateFeedback = document.getElementById("gateFeedback");
+
+  const modalCodeForm = document.getElementById("modalCodeForm");
+  const modalCodeInput = document.getElementById("modalCodeInput");
+  const modalFeedback = document.getElementById("modalFeedback");
+
   const categoryTabsEl = document.getElementById("categoryTabs");
   const carouselTrackEl = document.getElementById("carouselTrack");
   const carouselViewportEl = document.getElementById("carouselViewport");
@@ -9,15 +31,131 @@ document.addEventListener("DOMContentLoaded", () => {
   const statTotalKategoriEl = document.getElementById("statTotalKategori");
   const statTotalCardEl = document.getElementById("statTotalCard");
 
-  if (yearNowEl) {
-    yearNowEl.textContent = new Date().getFullYear();
-  }
-  if (statTotalKategoriEl) {
-    statTotalKategoriEl.textContent = String(KATEGORI_MENU.length);
-  }
+  if (yearNowEl) yearNowEl.textContent = String(new Date().getFullYear());
+  if (statTotalKategoriEl) statTotalKategoriEl.textContent = String(KATEGORI_MENU.length);
   if (statTotalCardEl) {
     const totalCards = KATEGORI_MENU.reduce((acc, k) => acc + (k.items?.length || 0), 0);
     statTotalCardEl.textContent = String(totalCards);
+  }
+
+  const waUrl = `https://wa.me/${ACCESS_CONFIG.adminPhone}?text=${encodeURIComponent(ACCESS_CONFIG.waMessageTemplate)}`;
+  if (modalWaLink) modalWaLink.href = waUrl;
+  if (gateWaLink) gateWaLink.href = waUrl;
+
+  async function sha256Hex(input) {
+    const normalized = String(input || "").trim().toUpperCase();
+    if (window.crypto && window.crypto.subtle) {
+      const data = new TextEncoder().encode(normalized);
+      const digest = await window.crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+    return "";
+  }
+
+  function isAccessUnlocked() {
+    try {
+      return sessionStorage.getItem(ACCESS_CONFIG.storageKey) === ACCESS_CONFIG.codeHash;
+    } catch {
+      return false;
+    }
+  }
+
+  function applyAccessState() {
+    const unlocked = isAccessUnlocked();
+    if (unlocked) {
+      bodyEl.classList.remove("is-locked");
+      if (protectedContentEl) protectedContentEl.setAttribute("aria-hidden", "false");
+      if (protectedFooterEl) protectedFooterEl.setAttribute("aria-hidden", "false");
+      if (topLockIcon) topLockIcon.textContent = "🔓";
+      if (topLockLabel) topLockLabel.textContent = "KUNCI AKSES";
+      renderTabs();
+      renderCards();
+    } else {
+      bodyEl.classList.add("is-locked");
+      if (protectedContentEl) protectedContentEl.setAttribute("aria-hidden", "true");
+      if (protectedFooterEl) protectedFooterEl.setAttribute("aria-hidden", "true");
+      if (carouselTrackEl) carouselTrackEl.innerHTML = "";
+      if (topLockIcon) topLockIcon.textContent = "🔒";
+      if (topLockLabel) topLockLabel.textContent = "BUKA KUNCI AKSES";
+    }
+    if (btnOpenUnlockTop) {
+      btnOpenUnlockTop.classList.toggle("is-unlocked", unlocked);
+    }
+  }
+
+  function openUnlockModal() {
+    if (!unlockModal) return;
+    unlockModal.hidden = false;
+    if (modalFeedback) modalFeedback.textContent = "";
+    if (modalCodeInput) {
+      modalCodeInput.value = "";
+      setTimeout(() => modalCodeInput.focus(), 40);
+    }
+  }
+
+  function closeUnlockModal() {
+    if (!unlockModal) return;
+    unlockModal.hidden = true;
+  }
+
+  if (btnOpenUnlockTop) {
+    btnOpenUnlockTop.addEventListener("click", () => {
+      if (isAccessUnlocked()) {
+        try {
+          sessionStorage.removeItem(ACCESS_CONFIG.storageKey);
+        } catch {}
+        applyAccessState();
+      } else {
+        openUnlockModal();
+      }
+    });
+  }
+
+  if (btnOpenRequestModalGate) {
+    btnOpenRequestModalGate.addEventListener("click", openUnlockModal);
+  }
+  if (btnCloseUnlockModal) {
+    btnCloseUnlockModal.addEventListener("click", closeUnlockModal);
+  }
+  if (unlockModal) {
+    unlockModal.addEventListener("click", (e) => {
+      if (e.target === unlockModal) closeUnlockModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && unlockModal && !unlockModal.hidden) {
+      closeUnlockModal();
+    }
+  });
+
+  async function handleVerifyCode(rawCode, feedbackEl) {
+    const hash = await sha256Hex(rawCode);
+    if (hash && hash === ACCESS_CONFIG.codeHash) {
+      try {
+        sessionStorage.setItem(ACCESS_CONFIG.storageKey, ACCESS_CONFIG.codeHash);
+      } catch {}
+      if (feedbackEl) feedbackEl.textContent = "";
+      closeUnlockModal();
+      applyAccessState();
+    } else if (feedbackEl) {
+      feedbackEl.textContent = "Kode tidak valid. Silahkan Hubungi Admin Untuk Request Kode.";
+    }
+  }
+
+  if (gateForm) {
+    gateForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await handleVerifyCode(gateCodeInput?.value, gateFeedback);
+    });
+  }
+
+  if (modalCodeForm) {
+    modalCodeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await handleVerifyCode(modalCodeInput?.value, modalFeedback);
+    });
   }
 
   let activeCategoryId = KATEGORI_MENU[0]?.id || "game";
@@ -31,6 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderTabs() {
+    if (!categoryTabsEl) return;
     categoryTabsEl.innerHTML = "";
 
     const allBtn = document.createElement("button");
@@ -63,6 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderCards() {
+    if (!isAccessUnlocked() || !carouselTrackEl) return;
     const items = getVisibleItems();
     carouselTrackEl.innerHTML = "";
 
@@ -107,6 +247,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function selectCategory(catId) {
+    if (!isAccessUnlocked()) {
+      openUnlockModal();
+      return;
+    }
     activeCategoryId = catId;
     renderTabs();
     renderCards();
@@ -119,6 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateCounter() {
+    if (!carouselTrackEl || !slideCounterEl) return;
     const cards = carouselTrackEl.querySelectorAll(".slide-card");
     const total = cards.length;
     if (total === 0) {
@@ -133,22 +278,22 @@ document.addEventListener("DOMContentLoaded", () => {
     slideCounterEl.textContent = `${String(currentIdx).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
   }
 
-  btnPrev.addEventListener("click", () => {
+  btnPrev?.addEventListener("click", () => {
     carouselViewportEl.scrollBy({ left: -getStepWidth(), behavior: "smooth" });
   });
 
-  btnNext.addEventListener("click", () => {
+  btnNext?.addEventListener("click", () => {
     carouselViewportEl.scrollBy({ left: getStepWidth(), behavior: "smooth" });
   });
 
-  carouselViewportEl.addEventListener("scroll", updateCounter, { passive: true });
+  carouselViewportEl?.addEventListener("scroll", updateCounter, { passive: true });
 
   let isDown = false;
   let startX = 0;
   let scrollLeftStart = 0;
   let movedDistance = 0;
 
-  carouselViewportEl.addEventListener("pointerdown", (e) => {
+  carouselViewportEl?.addEventListener("pointerdown", (e) => {
     if (e.target.closest("a, button")) return;
     isDown = true;
     movedDistance = 0;
@@ -160,10 +305,10 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pointerup", () => {
     if (!isDown) return;
     isDown = false;
-    carouselViewportEl.classList.remove("is-dragging");
+    carouselViewportEl?.classList.remove("is-dragging");
   });
 
-  carouselViewportEl.addEventListener("pointermove", (e) => {
+  carouselViewportEl?.addEventListener("pointermove", (e) => {
     if (!isDown) return;
     e.preventDefault();
     const x = e.pageX - carouselViewportEl.offsetLeft;
@@ -172,7 +317,7 @@ document.addEventListener("DOMContentLoaded", () => {
     carouselViewportEl.scrollLeft = scrollLeftStart - walk;
   });
 
-  carouselViewportEl.addEventListener(
+  carouselViewportEl?.addEventListener(
     "click",
     (e) => {
       if (movedDistance > 8) {
@@ -184,12 +329,16 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   document.querySelectorAll("[data-nav-filter], [data-quick-cat]").forEach((el) => {
-    el.addEventListener("click", () => {
+    el.addEventListener("click", (e) => {
+      if (!isAccessUnlocked()) {
+        e.preventDefault();
+        openUnlockModal();
+        return;
+      }
       const targetCat = el.getAttribute("data-nav-filter") || el.getAttribute("data-quick-cat");
       if (targetCat) selectCategory(targetCat);
     });
   });
 
-  renderTabs();
-  renderCards();
+  applyAccessState();
 });
